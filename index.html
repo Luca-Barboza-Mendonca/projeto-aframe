@@ -8,7 +8,7 @@
   </head>
   <body>
     <a-scene
-      background="color: #d9e1de"
+      background="color: #e8e1cf"
       renderer="antialias: true; colorManagement: true"
       shadow="type: pcfsoft"
     >
@@ -19,78 +19,78 @@
         <a-asset-item id="computer-mouse" src="assets/models/computer_mouse.glb"></a-asset-item>
       </a-assets>
 
-      <!-- Lights establish a neutral baseline before the window-lighting pass. -->
-      <a-entity light="type: ambient; color: #fff4df; intensity: 0.5"></a-entity>
+      <!-- Warm, diffuse daylight establishes the photo's muted classroom palette. -->
+      <a-entity light="type: ambient; color: #fff6e4; intensity: 0.67"></a-entity>
       <a-entity
-        light="type: directional; color: #fff1cc; intensity: 0.7; castShadow: true"
+        light="type: directional; color: #ffe7bd; intensity: 0.72; castShadow: true"
         position="-4 6 3"
       ></a-entity>
 
-      <!-- Room shell: 16 m wide, 12 m deep, 3.4 m high. -->
+      <!-- Room shell: 14 m wide, 12 m deep, 3.2 m high. -->
       <a-plane
         id="floor"
         position="0 0 0"
         rotation="-90 0 0"
-        width="16"
+        width="14"
         height="12"
-        material="color: #b7aea0; roughness: 0.9"
+        material="color: #b5a98a; roughness: 0.9"
         shadow="receive: true"
       ></a-plane>
 
       <a-plane
         id="ceiling"
-        position="0 3.4 0"
+        position="0 3.2 0"
         rotation="90 0 0"
-        width="16"
+        width="14"
         height="12"
-        material="color: #f4f0e8; roughness: 1"
+        material="color: #ede9dd; roughness: 1"
       ></a-plane>
 
       <a-box
         id="front-wall"
-        position="0 1.7 -6"
-        width="16"
-        height="3.4"
+        position="0 1.6 -6"
+        width="14"
+        height="3.2"
         depth="0.18"
-        material="color: #e9e3d7; roughness: 1"
+        material="color: #e5ded0; roughness: 1"
       ></a-box>
       <a-box
         id="back-wall"
-        position="0 1.7 6"
+        position="0 1.6 6"
         width="16"
-        height="3.4"
+        height="3.2"
         depth="0.18"
-        material="color: #e9e3d7; roughness: 1"
+        material="color: #e5ded0; roughness: 1"
       ></a-box>
       <a-box
         id="left-wall"
-        position="-8 1.7 0"
+        position="-7 1.6 0"
         width="0.18"
-        height="3.4"
+        height="3.2"
         depth="12"
-        material="color: #ddd5c9; roughness: 1"
+        material="color: #ded6c8; roughness: 1"
       ></a-box>
       <a-box
         id="right-wall"
-        position="8 1.7 0"
+        position="7 1.6 0"
         width="0.18"
-        height="3.4"
+        height="3.2"
         depth="12"
-        material="color: #ddd5c9; roughness: 1"
+        material="color: #ded6c8; roughness: 1"
       ></a-box>
 
       <!-- A simple teaching wall gives the empty shell an immediate sense of direction. -->
       <a-box
         id="whiteboard"
-        position="0 1.9 -5.88"
-        width="6.6"
-        height="1.55"
+        position="0 1.8 -5.88"
+        width="12.2"
+        height="1.85"
         depth="0.04"
-        material="color: #fbfcf8; roughness: 0.55"
+        material="color: #f1f0e8; roughness: 0.55"
       ></a-box>
       <a-box
-        position="0 1.1 -5.84"
-        width="6.85"
+        position="0 0.84 -5.84"
+        width="12.4"
         height="0.08"
         depth="0.12"
         material="color: #8b857d; roughness: 0.8"
@@ -105,60 +105,60 @@
         <a-box
           class="desk-top"
           position="0 0.75 0"
-          width="2.2"
-          height="0.08"
-          depth="0.9"
-          material="color: #9b4f3d; roughness: 0.72"
+          width="2.4"
+          height="0.1"
+          depth="0.95"
+          material="color: #ab5543; roughness: 0.72"
           shadow="cast: true; receive: true"
         ></a-box>
         <a-box
           class="desk-leg"
-          position="-0.96 0.36 -0.32"
-          width="0.1"
-          height="0.72"
-          depth="0.1"
-          material="color: #d1b266; roughness: 0.85"
+          position="-1.05 0.35 -0.35"
+          width="0.11"
+          height="0.7"
+          depth="0.11"
+          material="color: #c9aa59; roughness: 0.85"
         ></a-box>
         <a-box
           class="desk-leg"
-          position="0.96 0.36 -0.32"
-          width="0.1"
-          height="0.72"
-          depth="0.1"
-          material="color: #d1b266; roughness: 0.85"
+          position="1.05 0.35 -0.35"
+          width="0.11"
+          height="0.7"
+          depth="0.11"
+          material="color: #c9aa59; roughness: 0.85"
         ></a-box>
         <a-box
           class="desk-leg"
-          position="-0.96 0.36 0.32"
-          width="0.1"
-          height="0.72"
-          depth="0.1"
-          material="color: #d1b266; roughness: 0.85"
+          position="-1.05 0.35 0.35"
+          width="0.11"
+          height="0.7"
+          depth="0.11"
+          material="color: #c9aa59; roughness: 0.85"
         ></a-box>
         <a-box
           class="desk-leg"
-          position="0.96 0.36 0.32"
-          width="0.1"
-          height="0.72"
-          depth="0.1"
-          material="color: #d1b266; roughness: 0.85"
+          position="1.05 0.35 0.35"
+          width="0.11"
+          height="0.7"
+          depth="0.11"
+          material="color: #c9aa59; roughness: 0.85"
         ></a-box>
         <a-box
           class="desk-modesty-panel"
-          position="0 0.48 -0.38"
-          width="1.88"
+          position="0 0.47 -0.405"
+          width="2.06"
           height="0.42"
           depth="0.04"
-          material="color: #caa957; roughness: 0.88"
+          material="color: #be9a4c; roughness: 0.88"
         ></a-box>
 
         <!-- Desktop equipment: all downloaded models are preloaded above. -->
         <a-entity
           id="monitor"
           gltf-model="#computer-monitor"
-          position="0 1.16 -0.18"
+          position="0 1.18 -0.22"
           rotation="0 -90 0"
-          scale="1.2 1.2 1.2"
+          scale="1.25 1.25 1.25"
           shadow="cast: true; receive: true"
         ></a-entity>
         <a-entity
@@ -171,7 +171,7 @@
         <a-entity
           id="mouse"
           gltf-model="#computer-mouse"
-          position="0.64 0.792 0.16"
+          position="0.72 0.792 0.17"
           rotation="0 90 0"
           scale="0.038 0.038 0.038"
           shadow="cast: true; receive: true"
@@ -187,7 +187,7 @@
         ></a-entity>
       </a-entity>
 
-      <a-entity id="player-rig" position="0 0 4.9" wasd-controls="acceleration: 28">
+      <a-entity id="player-rig" position="0 0 4.2" wasd-controls="acceleration: 28">
         <a-entity
           id="camera"
           camera
