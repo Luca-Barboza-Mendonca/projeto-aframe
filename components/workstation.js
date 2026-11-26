@@ -36,6 +36,13 @@ AFRAME.registerComponent('workstation', {
         scale="1.25 1.25 1.25"
         shadow="cast: true; receive: true"
       ></a-entity>
+      <a-plane
+        class="monitor-screen-image"
+        position="0 1.2 -0.183"
+        width="0.36"
+        height="0.405"
+        material="shader: flat; src: #monitor-screen-image"
+      ></a-plane>
       <a-entity
         class="keyboard"
         gltf-model="#keyboard"
