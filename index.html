@@ -7,6 +7,7 @@
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
     <script src="components/workstation.js"></script>
     <script src="components/curtain-folds.js"></script>
+    <script src="components/room-bounds.js"></script>
   </head>
   <body>
     <a-scene
@@ -164,14 +165,14 @@
         </a-entity>
       </a-entity>
 
-      <a-entity id="player-rig" position="-6 0 4.6" wasd-controls="acceleration: 28">
-        <a-entity
-          id="camera"
-          camera
-          position="0 1.6 0"
-          look-controls="pointerLockEnabled: true"
-        ></a-entity>
-      </a-entity>
+      <a-entity
+        id="player"
+        camera
+        position="-6 1.6 4.6"
+        look-controls="pointerLockEnabled: true"
+        wasd-controls="acceleration: 28"
+        room-bounds="minX: -6.6; maxX: 6.6; minZ: -5.6; maxZ: 5.6"
+      ></a-entity>
     </a-scene>
   </body>
 </html>
