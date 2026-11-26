@@ -70,6 +70,42 @@
           `;
         },
       });
+
+      AFRAME.registerComponent('curtain-folds', {
+        schema: {
+          depth: { type: 'number', default: 0.12 },
+          folds: { type: 'number', default: 3 },
+          width: { type: 'number', default: 1.2 },
+        },
+
+        init() {
+          this.el.addEventListener('object3dset', (event) => {
+            if (event.detail.type === 'mesh') this.applyFolds();
+          });
+          this.el.addEventListener('loaded', () => this.applyFolds());
+        },
+
+        applyFolds() {
+          const mesh = this.el.getObject3D('mesh');
+          const geometry = mesh?.geometry;
+          const position = geometry?.attributes.position;
+          if (!position) return;
+
+          const base = geometry.userData.curtainBasePositions || position.array.slice();
+          geometry.userData.curtainBasePositions = base;
+
+          for (let index = 0; index < position.count; index += 1) {
+            const offset = index * 3;
+            const x = base[offset];
+            const phase = ((x / this.data.width) + 0.5) * this.data.folds * Math.PI * 2;
+            position.setXYZ(index, x, base[offset + 1], base[offset + 2] + Math.sin(phase) * this.data.depth);
+          }
+
+          position.needsUpdate = true;
+          geometry.computeVertexNormals();
+          geometry.computeBoundingSphere();
+        },
+      });
     </script>
   </head>
   <body>
@@ -176,13 +212,13 @@
         <a-box position="-6.78 2.92 -1.2" width="0.1" height="0.07" depth="2.42" material="color: #7c6d5a; roughness: 0.85"></a-box>
         <a-box position="-6.78 2.92 1.4" width="0.1" height="0.07" depth="2.42" material="color: #7c6d5a; roughness: 0.85"></a-box>
 
-        <!-- Panels leave slender daylight gaps instead of exposing an exterior scene. -->
+        <!-- Folded planes keep the curtains soft without imported cloth models. -->
         <a-entity id="curtain-panels">
-          <a-box position="-6.72 1.65 -4.7" rotation="0 3 0" width="0.08" height="2.7" depth="1.2" material="color: #4c342d; roughness: 0.96"></a-box>
-          <a-box position="-6.72 1.65 -3.25" rotation="0 -2 0" width="0.08" height="2.7" depth="1.2" material="color: #583b31; roughness: 0.96"></a-box>
-          <a-box position="-6.72 1.65 -1.8" rotation="0 2 0" width="0.08" height="2.7" depth="1.2" material="color: #4c342d; roughness: 0.96"></a-box>
-          <a-box position="-6.72 1.65 -0.35" rotation="0 -3 0" width="0.08" height="2.7" depth="1.2" material="color: #583b31; roughness: 0.96"></a-box>
-          <a-box position="-6.72 1.65 1.1" rotation="0 2 0" width="0.08" height="2.7" depth="1.2" material="color: #4c342d; roughness: 0.96"></a-box>
+          <a-entity position="-6.72 1.65 -4.7" rotation="0 90 0" geometry="primitive: plane; width: 1.2; height: 2.7; segmentsWidth: 18" material="color: #4c342d; roughness: 0.96; side: double" curtain-folds="folds: 3; depth: 0.1"></a-entity>
+          <a-entity position="-6.72 1.65 -3.25" rotation="0 90 0" geometry="primitive: plane; width: 1.2; height: 2.7; segmentsWidth: 18" material="color: #583b31; roughness: 0.96; side: double" curtain-folds="folds: 4; depth: 0.11"></a-entity>
+          <a-entity position="-6.72 1.65 -1.8" rotation="0 90 0" geometry="primitive: plane; width: 1.2; height: 2.7; segmentsWidth: 18" material="color: #4c342d; roughness: 0.96; side: double" curtain-folds="folds: 3; depth: 0.1"></a-entity>
+          <a-entity position="-6.72 1.65 -0.35" rotation="0 90 0" geometry="primitive: plane; width: 1.2; height: 2.7; segmentsWidth: 18" material="color: #583b31; roughness: 0.96; side: double" curtain-folds="folds: 4; depth: 0.11"></a-entity>
+          <a-entity position="-6.72 1.65 1.1" rotation="0 90 0" geometry="primitive: plane; width: 1.2; height: 2.7; segmentsWidth: 18" material="color: #4c342d; roughness: 0.96; side: double" curtain-folds="folds: 3; depth: 0.1"></a-entity>
         </a-entity>
       </a-entity>
 
