@@ -1,0 +1,16 @@
+<script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+
+<a-scene>
+  <a-assets>
+    <a-asset-item id="plant" src="assets/models/plant.glb"></a-asset-item>
+  </a-assets>
+
+  <a-sky color="#dce9f2"></a-sky>
+  <a-plane rotation="-90 0 0" width="12" height="12" color="#777"></a-plane>
+
+  <a-box position="0 1.5 -4" width="8" height="3" depth="0.15" color="#eee"></a-box>
+  <a-entity gltf-model="#plant" position="2 0 -2" scale="0.8 0.8 0.8"></a-entity>
+
+  <a-entity light="type: ambient; intensity: 0.6"></a-entity>
+  <a-entity light="type: directional; intensity: 0.8" position="-2 4 2"></a-entity>
+</a-scene>
