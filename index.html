@@ -88,8 +88,8 @@
       <!-- Warm, diffuse daylight establishes the photo's muted classroom palette. -->
       <a-entity light="type: ambient; color: #fff6e4; intensity: 0.67"></a-entity>
       <a-entity
-        light="type: directional; color: #ffe7bd; intensity: 0.72; castShadow: true"
-        position="-4 6 3"
+        light="type: directional; color: #ffe7bd; intensity: 0.9; castShadow: true"
+        position="-9 5 2"
       ></a-entity>
 
       <!-- Room shell: 14 m wide, 12 m deep, 3.2 m high. -->
@@ -144,6 +144,47 @@
         depth="12"
         material="color: #ded6c8; roughness: 1"
       ></a-box>
+
+      <!-- Left-side window band: bright exterior is intentionally abstracted. -->
+      <a-entity id="window-wall">
+        <a-plane
+          class="window-exterior"
+          position="-6.86 1.7 -3.8"
+          rotation="0 90 0"
+          width="2.25"
+          height="2.35"
+          material="color: #fff1ca; emissive: #fff0c4; emissiveIntensity: 0.65; side: double"
+        ></a-plane>
+        <a-plane
+          class="window-exterior"
+          position="-6.86 1.7 -1.2"
+          rotation="0 90 0"
+          width="2.25"
+          height="2.35"
+          material="color: #fff1ca; emissive: #fff0c4; emissiveIntensity: 0.65; side: double"
+        ></a-plane>
+        <a-plane
+          class="window-exterior"
+          position="-6.86 1.7 1.4"
+          rotation="0 90 0"
+          width="2.25"
+          height="2.35"
+          material="color: #fff1ca; emissive: #fff0c4; emissiveIntensity: 0.65; side: double"
+        ></a-plane>
+
+        <a-box position="-6.78 2.92 -3.8" width="0.1" height="0.07" depth="2.42" material="color: #7c6d5a; roughness: 0.85"></a-box>
+        <a-box position="-6.78 2.92 -1.2" width="0.1" height="0.07" depth="2.42" material="color: #7c6d5a; roughness: 0.85"></a-box>
+        <a-box position="-6.78 2.92 1.4" width="0.1" height="0.07" depth="2.42" material="color: #7c6d5a; roughness: 0.85"></a-box>
+
+        <!-- Panels leave slender daylight gaps instead of exposing an exterior scene. -->
+        <a-entity id="curtain-panels">
+          <a-box position="-6.72 1.65 -4.7" rotation="0 3 0" width="0.08" height="2.7" depth="1.2" material="color: #4c342d; roughness: 0.96"></a-box>
+          <a-box position="-6.72 1.65 -3.25" rotation="0 -2 0" width="0.08" height="2.7" depth="1.2" material="color: #583b31; roughness: 0.96"></a-box>
+          <a-box position="-6.72 1.65 -1.8" rotation="0 2 0" width="0.08" height="2.7" depth="1.2" material="color: #4c342d; roughness: 0.96"></a-box>
+          <a-box position="-6.72 1.65 -0.35" rotation="0 -3 0" width="0.08" height="2.7" depth="1.2" material="color: #583b31; roughness: 0.96"></a-box>
+          <a-box position="-6.72 1.65 1.1" rotation="0 2 0" width="0.08" height="2.7" depth="1.2" material="color: #4c342d; roughness: 0.96"></a-box>
+        </a-entity>
+      </a-entity>
 
       <!-- A simple teaching wall gives the empty shell an immediate sense of direction. -->
       <a-box
