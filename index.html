@@ -5,6 +5,72 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Computer Lab</title>
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+    <script>
+      AFRAME.registerComponent('workstation', {
+        schema: {
+          chairRotation: { type: 'number', default: 180 },
+        },
+
+        init() {
+          const { chairRotation } = this.data;
+
+          this.el.innerHTML = `
+            <a-box
+              class="desk-top"
+              position="0 0.75 0"
+              width="2.4"
+              height="0.1"
+              depth="0.95"
+              material="color: #ab5543; roughness: 0.72"
+              shadow="cast: true; receive: true"
+            ></a-box>
+            <a-box class="desk-leg" position="-1.05 0.35 -0.35" width="0.11" height="0.7" depth="0.11" material="color: #c9aa59; roughness: 0.85"></a-box>
+            <a-box class="desk-leg" position="1.05 0.35 -0.35" width="0.11" height="0.7" depth="0.11" material="color: #c9aa59; roughness: 0.85"></a-box>
+            <a-box class="desk-leg" position="-1.05 0.35 0.35" width="0.11" height="0.7" depth="0.11" material="color: #c9aa59; roughness: 0.85"></a-box>
+            <a-box class="desk-leg" position="1.05 0.35 0.35" width="0.11" height="0.7" depth="0.11" material="color: #c9aa59; roughness: 0.85"></a-box>
+            <a-box
+              class="desk-modesty-panel"
+              position="0 0.47 -0.405"
+              width="2.06"
+              height="0.42"
+              depth="0.04"
+              material="color: #be9a4c; roughness: 0.88"
+            ></a-box>
+            <a-entity
+              class="monitor"
+              gltf-model="#computer-monitor"
+              position="0 1.18 -0.22"
+              rotation="0 -90 0"
+              scale="1.25 1.25 1.25"
+              shadow="cast: true; receive: true"
+            ></a-entity>
+            <a-entity
+              class="keyboard"
+              gltf-model="#keyboard"
+              position="-1.26 0.835 -0.57"
+              scale="1.7 1.7 1.7"
+              shadow="cast: true; receive: true"
+            ></a-entity>
+            <a-entity
+              class="mouse"
+              gltf-model="#computer-mouse"
+              position="0.72 0.792 0.17"
+              rotation="0 90 0"
+              scale="0.038 0.038 0.038"
+              shadow="cast: true; receive: true"
+            ></a-entity>
+            <a-entity
+              class="workstation-chair"
+              gltf-model="#office-chair"
+              position="0 0.01 1.02"
+              rotation="0 ${chairRotation} 0"
+              scale="0.6 0.6 0.6"
+              shadow="cast: true; receive: true"
+            ></a-entity>
+          `;
+        },
+      });
+    </script>
   </head>
   <body>
     <a-scene
@@ -57,7 +123,7 @@
       <a-box
         id="back-wall"
         position="0 1.6 6"
-        width="16"
+        width="14"
         height="3.2"
         depth="0.18"
         material="color: #e5ded0; roughness: 1"
@@ -96,95 +162,29 @@
         material="color: #8b857d; roughness: 0.8"
       ></a-box>
 
-      <!--
-        Workstation calibration module. Keep this as one complete station until the
-        asset scales and proportions have been approved; later rows will reuse it.
-      -->
-      <a-entity id="workstation-module" position="0 0 -1">
-        <!-- Desk: warm reddish desktop, pale wood supports, matching the reference. -->
-        <a-box
-          class="desk-top"
-          position="0 0.75 0"
-          width="2.4"
-          height="0.1"
-          depth="0.95"
-          material="color: #ab5543; roughness: 0.72"
-          shadow="cast: true; receive: true"
-        ></a-box>
-        <a-box
-          class="desk-leg"
-          position="-1.05 0.35 -0.35"
-          width="0.11"
-          height="0.7"
-          depth="0.11"
-          material="color: #c9aa59; roughness: 0.85"
-        ></a-box>
-        <a-box
-          class="desk-leg"
-          position="1.05 0.35 -0.35"
-          width="0.11"
-          height="0.7"
-          depth="0.11"
-          material="color: #c9aa59; roughness: 0.85"
-        ></a-box>
-        <a-box
-          class="desk-leg"
-          position="-1.05 0.35 0.35"
-          width="0.11"
-          height="0.7"
-          depth="0.11"
-          material="color: #c9aa59; roughness: 0.85"
-        ></a-box>
-        <a-box
-          class="desk-leg"
-          position="1.05 0.35 0.35"
-          width="0.11"
-          height="0.7"
-          depth="0.11"
-          material="color: #c9aa59; roughness: 0.85"
-        ></a-box>
-        <a-box
-          class="desk-modesty-panel"
-          position="0 0.47 -0.405"
-          width="2.06"
-          height="0.42"
-          depth="0.04"
-          material="color: #be9a4c; roughness: 0.88"
-        ></a-box>
-
-        <!-- Desktop equipment: all downloaded models are preloaded above. -->
-        <a-entity
-          id="monitor"
-          gltf-model="#computer-monitor"
-          position="0 1.18 -0.22"
-          rotation="0 -90 0"
-          scale="1.25 1.25 1.25"
-          shadow="cast: true; receive: true"
-        ></a-entity>
-        <a-entity
-          id="keyboard"
-          gltf-model="#keyboard"
-          position="-1.26 0.835 -0.57"
-          scale="1.7 1.7 1.7"
-          shadow="cast: true; receive: true"
-        ></a-entity>
-        <a-entity
-          id="mouse"
-          gltf-model="#computer-mouse"
-          position="0.72 0.792 0.17"
-          rotation="0 90 0"
-          scale="0.038 0.038 0.038"
-          shadow="cast: true; receive: true"
-        ></a-entity>
-
-        <a-entity
-          id="workstation-chair"
-          gltf-model="#office-chair"
-          position="0 0.01 1.02"
-          rotation="0 180 0"
-          scale="0.6 0.6 0.6"
-          shadow="cast: true; receive: true"
-        ></a-entity>
+      <!-- Three five-station rows: all furniture is generated by one component. -->
+      <a-entity id="workstation-rows">
+        <a-entity class="workstation-row" position="0 0 -4.15">
+          <a-entity workstation="chairRotation: 177" position="-4.8 0 0"></a-entity>
+          <a-entity workstation="chairRotation: 181" position="-2.4 0 0"></a-entity>
+          <a-entity workstation="chairRotation: 179" position="0 0 0"></a-entity>
+          <a-entity workstation="chairRotation: 183" position="2.4 0 0"></a-entity>
+          <a-entity workstation="chairRotation: 178" position="4.8 0 0"></a-entity>
+        </a-entity>
+        <a-entity class="workstation-row" position="0 0 -1.65">
+          <a-entity workstation="chairRotation: 182" position="-4.8 0 0"></a-entity>
+          <a-entity workstation="chairRotation: 176" position="-2.4 0 0"></a-entity>
+          <a-entity workstation="chairRotation: 180" position="0 0 0"></a-entity>
+          <a-entity workstation="chairRotation: 184" position="2.4 0 0"></a-entity>
+          <a-entity workstation="chairRotation: 179" position="4.8 0 0"></a-entity>
+        </a-entity>
+        <a-entity class="workstation-row" position="0 0 0.85">
+          <a-entity workstation="chairRotation: 178" position="-4.8 0 0"></a-entity>
+          <a-entity workstation="chairRotation: 183" position="-2.4 0 0"></a-entity>
+          <a-entity workstation="chairRotation: 177" position="0 0 0"></a-entity>
+          <a-entity workstation="chairRotation: 181" position="2.4 0 0"></a-entity>
+          <a-entity workstation="chairRotation: 179" position="4.8 0 0"></a-entity>
+        </a-entity>
       </a-entity>
 
       <a-entity id="player-rig" position="0 0 4.2" wasd-controls="acceleration: 28">
