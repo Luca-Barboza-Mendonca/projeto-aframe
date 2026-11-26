@@ -96,6 +96,97 @@
         material="color: #8b857d; roughness: 0.8"
       ></a-box>
 
+      <!--
+        Workstation calibration module. Keep this as one complete station until the
+        asset scales and proportions have been approved; later rows will reuse it.
+      -->
+      <a-entity id="workstation-module" position="0 0 -1">
+        <!-- Desk: warm reddish desktop, pale wood supports, matching the reference. -->
+        <a-box
+          class="desk-top"
+          position="0 0.75 0"
+          width="2.2"
+          height="0.08"
+          depth="0.9"
+          material="color: #9b4f3d; roughness: 0.72"
+          shadow="cast: true; receive: true"
+        ></a-box>
+        <a-box
+          class="desk-leg"
+          position="-0.96 0.36 -0.32"
+          width="0.1"
+          height="0.72"
+          depth="0.1"
+          material="color: #d1b266; roughness: 0.85"
+        ></a-box>
+        <a-box
+          class="desk-leg"
+          position="0.96 0.36 -0.32"
+          width="0.1"
+          height="0.72"
+          depth="0.1"
+          material="color: #d1b266; roughness: 0.85"
+        ></a-box>
+        <a-box
+          class="desk-leg"
+          position="-0.96 0.36 0.32"
+          width="0.1"
+          height="0.72"
+          depth="0.1"
+          material="color: #d1b266; roughness: 0.85"
+        ></a-box>
+        <a-box
+          class="desk-leg"
+          position="0.96 0.36 0.32"
+          width="0.1"
+          height="0.72"
+          depth="0.1"
+          material="color: #d1b266; roughness: 0.85"
+        ></a-box>
+        <a-box
+          class="desk-modesty-panel"
+          position="0 0.48 -0.38"
+          width="1.88"
+          height="0.42"
+          depth="0.04"
+          material="color: #caa957; roughness: 0.88"
+        ></a-box>
+
+        <!-- Desktop equipment: all downloaded models are preloaded above. -->
+        <a-entity
+          id="monitor"
+          gltf-model="#computer-monitor"
+          position="0 1.16 -0.18"
+          rotation="0 -90 0"
+          scale="1.2 1.2 1.2"
+          shadow="cast: true; receive: true"
+        ></a-entity>
+        <a-entity
+          id="keyboard"
+          gltf-model="#keyboard"
+          position="-1.26 0.835 -0.57"
+          scale="1.7 1.7 1.7"
+          shadow="cast: true; receive: true"
+        ></a-entity>
+        <a-entity
+          id="mouse"
+          gltf-model="#computer-mouse"
+          position="0.64 0.792 0.16"
+          rotation="0 90 0"
+          scale="0.038 0.038 0.038"
+          shadow="cast: true; receive: true"
+        ></a-entity>
+
+        <a-entity
+          id="workstation-chair"
+          gltf-model="#office-chair"
+          position="0 0.01 1.02"
+          rotation="0 180 0"
+          scale="0.6 0.6 0.6"
+          shadow="cast: true; receive: true"
+        ></a-entity>
+      </a-entity>
+
       <a-entity id="player-rig" position="0 0 4.9" wasd-controls="acceleration: 28">
         <a-entity
           id="camera"
