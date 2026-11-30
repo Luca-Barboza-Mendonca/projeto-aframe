@@ -15,6 +15,7 @@
       renderer="antialias: true; colorManagement: true"
       shadow="type: pcfsoft"
     >
+      <!-- Importar modelos -->
       <a-assets timeout="10000">
         <a-asset-item id="office-chair" src="assets/models/office_chair.glb"></a-asset-item>
         <a-asset-item id="computer-monitor" src="assets/models/computer_monitor.glb"></a-asset-item>
@@ -24,14 +25,14 @@
         <img id="monitor-screen-image" src="assets/images/c3.png" />
       </a-assets>
 
-      <!-- Warm, diffuse daylight establishes the photo's muted classroom palette. -->
+      <!-- Fonte de iluminação -->
       <a-entity light="type: ambient; color: #fff6e4; intensity: 0.67"></a-entity>
       <a-entity
         light="type: directional; color: #ffe7bd; intensity: 0.9; castShadow: true"
         position="-9 5 2"
       ></a-entity>
 
-      <!-- Room shell: 14 m wide, 12 m deep, 3.2 m high. -->
+      <!-- Estrutura da sala por primitivos -->
       <a-plane
         id="floor"
         position="0 0 0"
@@ -84,7 +85,7 @@
         material="color: #ded6c8; roughness: 1"
       ></a-box>
 
-      <!-- Left-side window band: bright exterior is intentionally abstracted. -->
+      <!-- Janelas -->
       <a-entity id="window-wall">
         <a-plane
           class="window-exterior"
@@ -115,7 +116,7 @@
         <a-box position="-6.78 2.92 -1.2" width="0.1" height="0.07" depth="2.42" material="color: #7c6d5a; roughness: 0.85"></a-box>
         <a-box position="-6.78 2.92 1.4" width="0.1" height="0.07" depth="2.42" material="color: #7c6d5a; roughness: 0.85"></a-box>
 
-        <!-- Folded planes keep the curtains soft without imported cloth models. -->
+        <!-- Planos dobrados para as cortinas -->
         <a-entity id="curtain-panels">
           <a-entity position="-6.72 1.65 -4.7" rotation="0 90 0" geometry="primitive: plane; width: 1.2; height: 2.7; segmentsWidth: 18" material="color: #4c342d; roughness: 0.96; side: double" curtain-folds="folds: 3; depth: 0.1"></a-entity>
           <a-entity position="-6.72 1.65 -3.25" rotation="0 90 0" geometry="primitive: plane; width: 1.2; height: 2.7; segmentsWidth: 18" material="color: #583b31; roughness: 0.96; side: double" curtain-folds="folds: 4; depth: 0.11"></a-entity>
@@ -125,7 +126,7 @@
         </a-entity>
       </a-entity>
 
-      <!-- A simple teaching wall gives the empty shell an immediate sense of direction. -->
+      <!-- Quadro -->
       <a-box
         id="whiteboard"
         position="0 1.8 -5.88"
@@ -142,7 +143,7 @@
         material="color: #8b857d; roughness: 0.8"
       ></a-box>
 
-      <!-- The board doubles as the projector surface, as in a working computer lab. -->
+      <!-- Slides -->
       <a-entity id="projected-slide" position="0 1.82 -5.825">
         <a-plane
           width="3"
@@ -184,7 +185,7 @@
         ></a-text>
       </a-entity>
 
-      <!-- The imported model has its own short pole; this plate visually anchors it to the ceiling. -->
+      <!-- Projetor -->
       <a-entity id="ceiling-projector-mount" position="0 0 1.05">
         <a-cylinder
           position="0 3.16 0"
@@ -192,7 +193,7 @@
           height="0.045"
           material="color: #4b5257; roughness: 0.58"
         ></a-cylinder>
-        <!-- This model's forward axis is +Z, so 180 degrees aims it at the front wall (-Z). -->
+
         <a-entity
           gltf-model="#ceiling-projector"
           position="0 2.42 0"
@@ -202,7 +203,7 @@
         ></a-entity>
       </a-entity>
 
-      <!-- Three five-station rows hug the right wall, leaving a left-side window aisle. -->
+      <!-- 3 filas de 5 workstations -->
       <a-entity id="workstation-rows">
         <a-entity class="workstation-row" position="1 0 -3.7">
           <a-entity workstation="chairRotation: 177" position="-4.8 0 0"></a-entity>
@@ -227,6 +228,7 @@
         </a-entity>
       </a-entity>
 
+      <!-- Player com controles baseados na câmera -->
       <a-entity
         id="player"
         camera
