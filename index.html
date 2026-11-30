@@ -23,7 +23,7 @@
         <a-asset-item id="keyboard" src="assets/models/keyboard.glb"></a-asset-item>
         <a-asset-item id="computer-mouse" src="assets/models/computer_mouse.glb"></a-asset-item>
         <a-asset-item id="ceiling-projector" src="assets/models/projector.glb"></a-asset-item>
-        <img id="monitor-screen-image" src="assets/images/c3.png" />
+        <img id="monitor-screen-image" src="assets/images/c3-black.png" />
       </a-assets>
 
       <!-- Fonte de iluminação -->
@@ -151,10 +151,24 @@
         folder-slideshow="folder: assets/slides; prefix: slide; extension: jpg"
       >
         <a-plane
-          class="slide-surface slide-click-target"
+          class="slide-surface"
           width="3"
           height="1.6875"
           material="shader: flat; color: #ffffff"
+        ></a-plane>
+        <a-plane
+          class="slide-click-target slide-previous-target"
+          position="-0.825 0 0.02"
+          width="1.65"
+          height="1.86"
+          material="transparent: true; opacity: 0; depthWrite: false"
+        ></a-plane>
+        <a-plane
+          class="slide-click-target slide-next-target"
+          position="0.825 0 0.02"
+          width="1.65"
+          height="1.86"
+          material="transparent: true; opacity: 0; depthWrite: false"
         ></a-plane>
         <a-text
           class="slide-counter"
